@@ -1,0 +1,1 @@
+(function(){if(!window.Lenis||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var l=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.9});function r(t){l.raf(t);requestAnimationFrame(r)}requestAnimationFrame(r);addEventListener("hashchange",function(){l.resize()});})();
