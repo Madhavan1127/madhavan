@@ -1769,3 +1769,30 @@ footer a:hover{color:var(--fg)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .facts,.cta{opacity:1}.hw>span{transform:none}.statement .w{opacity:1}
 }
+
+/* mobile ID card: give the photo room */
+@media (max-width:640px){
+  .lanyard{height:720px!important}
+  .idcard .face{padding:16px 18px 18px}
+  .idcard .pic{flex:none;aspect-ratio:1/1;margin:12px 0 14px}
+  .idcard .c-name{font-size:1.8rem}
+  .idcard .c-role{font-size:.98rem;margin-top:4px}
+  .idcard .c-foot{margin-top:10px;padding-top:10px}
+  .idcard .c-foot small{font-size:.82rem}
+  .idcard .ok{font-size:.95rem}
+}
+
+/* ===== case study video clips ===== */
+.studio.vstage{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:22px!important;padding:clamp(40px,5vw,72px) 16px clamp(32px,4vw,52px)!important;min-height:0!important}
+.vstage .pf{--h:min(clamp(420px,40vw,580px),68vh)}
+.money .vstage .pf,.duo .vstage .pf{--h:min(clamp(380px,36vw,540px),64vh)}
+.pf .sc video.si{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#111}
+.tb .sc video.si{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;background:#fff}
+.stage.vdesk{flex-direction:column;gap:26px}
+.stage.desk.vdesk .tb{--w:min(84%,1000px,calc(68vh * 1.43))}
+.vcap{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;line-height:1.3;color:var(--mut);text-align:center;max-width:36ch}
+.vcap i{flex:none;width:8px;height:8px;border-radius:50%;background:#E5484D;animation:vpl 1.8s ease-in-out infinite}
+@keyframes vpl{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+.vstage .lbl{align-self:center}
+@media (max-width:860px){.vstage .pf,.money .vstage .pf,.duo .vstage .pf{--h:min(560px,120vw)}}
+@media (prefers-reduced-motion:reduce){.vcap i{animation:none}}

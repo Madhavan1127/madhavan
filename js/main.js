@@ -78,7 +78,7 @@ var ly=$("#lanyard"),card=$("#idcard"),poly=$("#strapPoly"),hint=$("#dragHint");
 var S={th:0,w:0,len:0,lv:0,L:240,drag:false,cw:320,ch:480,ax:0,ay:-130};
 function layout(){
  var r=ly.getBoundingClientRect(),small=innerWidth<640;
- S.cw=small?Math.min(280,r.width*.8):Math.min(340,r.width*.8);S.ch=S.cw*1.5;
+ S.cw=small?Math.min(280,r.width*.8):Math.min(340,r.width*.8);S.ch=S.cw*(small?1.74:1.5);
  card.style.setProperty("--cw",S.cw+"px");card.style.setProperty("--ch",S.ch+"px");
  S.ax=r.width/2;S.ay=small?-40:-140;
  S.L=Math.max(110,Math.min(r.height-S.ch-S.ay-30,small?150:250));
@@ -245,4 +245,14 @@ function route(){
 }
 addEventListener("hashchange",route);
 route();
+})();
+
+/* case study clips: load and play only while on screen */
+(function(){
+ var vs=[].slice.call(document.querySelectorAll("video.si"));if(!vs.length)return;
+ var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+  if(e.isIntersecting){if(v.preload!=="auto"){v.preload="auto";v.load()}if(!still){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  else if(!v.paused)v.pause()})},{threshold:.2});
+ vs.forEach(function(v){v.muted=true;v.defaultMuted=true;if(still)v.controls=true;io.observe(v)});
 })();
