@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="js/theme.js"></script>
-<link rel="stylesheet" href="css/styles.css">
+<script src="js/theme.js?v=20261208"></script>
+<link rel="stylesheet" href="css/styles.css?v=20261208">
 </head>
 <body>
 
@@ -27,9 +27,19 @@
     <a href="#experience" id="navWork">Work</a>
     <a href="resume.pdf" id="navResume" target="_blank" rel="noopener">Resume</a>
     <a href="#contact" class="hide-m">Contact</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu">Menu</button>
     <button class="theme" id="theme" aria-label="Switch to light theme"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></svg></button>
   </nav>
 </header>
+<nav class="mmenu" id="mmenu" aria-label="Menu" hidden>
+  <div class="mm-col">
+    <p class="mm-lbl">Main</p>
+    <a href="#work">Projects</a>
+    <a href="#experience">Work</a>
+    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
 <main id="top">
   <section class="hero" aria-label="Introduction">
@@ -999,8 +1009,8 @@
 
 <div class="cursor" id="cursor" aria-hidden="true">View</div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261208"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/smooth-scroll.js"></script>
+<script src="js/smooth-scroll.js?v=20261208"></script>
 </body>
 </html>
