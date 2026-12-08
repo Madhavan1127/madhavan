@@ -256,3 +256,17 @@ route();
   else if(!v.paused)v.pause()})},{threshold:.2});
  vs.forEach(function(v){v.muted=true;v.defaultMuted=true;if(still)v.controls=true;io.observe(v)});
 })();
+
+/* Mobile menu */
+(function(){
+ var btn=document.getElementById("menuBtn"),mm=document.getElementById("mmenu");if(!btn||!mm)return;
+ var mq=matchMedia("(max-width:640px)");
+ function set(o){mm.classList.toggle("open",o);if(o)mm.removeAttribute("hidden");else mm.setAttribute("hidden","");
+  btn.setAttribute("aria-expanded",o);btn.innerHTML=o?"Close<span class=\"mb-x\"> menu</span>":"Menu";document.documentElement.classList.toggle("mm-lock",o);
+  var w=document.getElementById("navWork");[].forEach.call(mm.querySelectorAll("a"),function(a){if(a.getAttribute("href")==="#experience"&&w&&w.getAttribute("aria-current"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(o){var f=mm.querySelector("a");if(f)f.focus({preventScroll:true})}}
+ btn.addEventListener("click",function(){set(!mm.classList.contains("open"))});
+ [].forEach.call(mm.querySelectorAll("a"),function(a){a.addEventListener("click",function(){set(false)})});
+ addEventListener("keydown",function(e){if(e.key==="Escape"&&mm.classList.contains("open")){set(false);btn.focus()}});
+ (mq.addEventListener?mq.addEventListener.bind(mq,"change"):mq.addListener.bind(mq))(function(e){if(!e.matches)set(false)});
+})();
